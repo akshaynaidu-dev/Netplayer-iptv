@@ -1,0 +1,262 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   NetPlayer IPTV — Advanced Broadcast Studio CSS Design System
+   60% Obsidian Neutral Canvas · 30% Layered Glass Panels · 10% Emerald-Teal Accent
+   ============================================================================ */
+
+:root {
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Daylight Studio Theme Tokens */
+  --canvas-bg: #f4f6f9;
+  --panel-bg: #ffffff;
+  --panel-elevated: #f8fafc;
+  --panel-glass: rgba(255, 255, 255, 0.82);
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: rgba(13, 148, 136, 0.11);
+  --accent-ring: rgba(13, 148, 136, 0.32);
+  --specular-top: rgba(255, 255, 255, 0.9);
+  --mesh-one: rgba(13, 148, 136, 0.08);
+  --mesh-two: rgba(14, 165, 233, 0.06);
+}
+
+.dark {
+  /* Broadcast Dark Studio Theme Tokens */
+  --canvas-bg: #080b11;
+  --panel-bg: #0f141e;
+  --panel-elevated: #151c29;
+  --panel-glass: rgba(15, 20, 30, 0.78);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #14e3b8;
+  --accent-hover: #2ef2ca;
+  --accent-soft: rgba(20, 227, 184, 0.12);
+  --accent-ring: rgba(20, 227, 184, 0.32);
+  --specular-top: rgba(255, 255, 255, 0.06);
+  --mesh-one: rgba(20, 227, 184, 0.09);
+  --mesh-two: rgba(56, 189, 248, 0.07);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--canvas-bg);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--canvas-bg);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle atmospheric studio backdrop (pure multi-stop radial lighting, zero blur filter overhead) */
+.studio-ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--canvas-bg);
+  background-image:
+    radial-gradient(62% 52% at 10% -6%, var(--mesh-one) 0%, transparent 72%),
+    radial-gradient(54% 48% at 92% 104%, var(--mesh-two) 0%, transparent 72%);
+}
+
+/* Frosted glass studio surface with subtle top specular hairline */
+.studio-glass {
+  background: var(--panel-glass);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+
+.studio-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border-subtle);
+  box-shadow: inset 0 1px 0 var(--specular-top);
+}
+
+.studio-surface-hover {
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Precision cinema bezel around video canvas */
+.player-cinema-frame {
+  position: relative;
+  background: #04060a;
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    0 24px 60px -24px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Signature NetPlayer double-tap seek feedback ripple */
+@keyframes seek-flash-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+}
+
+.seek-flash-badge {
+  animation: seek-flash-pop 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Live audio equalizer bars — displayed ONLY while audio/live stream is actively playing */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom center;
+  animation: eq-bounce 900ms cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.eq-bar:nth-child(2) {
+  animation-delay: -260ms;
+  animation-duration: 740ms;
+}
+
+.eq-bar:nth-child(3) {
+  animation-delay: -520ms;
+  animation-duration: 1020ms;
+}
+
+/* Custom precision range input for player scrub & volume controls */
+input[type='range'].studio-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type='range'].studio-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type='range'].studio-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -4.5px;
+  border-radius: 9999px;
+  background: #14e3b8;
+  border: 2px solid #04110e;
+  box-shadow: 0 0 0 2px rgba(20, 227, 184, 0.25);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type='range'].studio-range:hover::-webkit-slider-thumb,
+input[type='range'].studio-range:focus-visible::-webkit-slider-thumb {
+  transform: scale(1.18);
+}
+
+input[type='range'].studio-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+input[type='range'].studio-range::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: #14e3b8;
+  border: 2px solid #04110e;
+}
+
+/* Refined thin studio scrollbars */
+.studio-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+}
+
+.studio-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.26);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(148, 163, 184, 0.44);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  .studio-ambient-bg::before,
+  .studio-ambient-bg::after,
+  .eq-bar,
+  .seek-flash-badge {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}

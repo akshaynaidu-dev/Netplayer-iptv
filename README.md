@@ -1,171 +1,57 @@
-# 📺 NetPlayer IPTV — Live Broadcast & Stream Console
+# NetPlayer IPTV
 
-![Status](https://shields.io)
-![Platform](https://shields.io)
-![License](https://shields.io)
+A modern web-based IPTV broadcast console and universal stream player built with React, TypeScript, Tailwind CSS, `hls.js`, and Express. Watch live HLS channels, browse an interactive EPG program guide, import custom M3U/M3U8 playlists (including one-click free GitHub `iptv-org` India IPTV), or play direct media URLs in a dual-theme studio interface.
 
-**NetPlayer IPTV** is a modern, browser-based live broadcast and IPTV stream console designed for effortless playback, channel management, and real-time streaming directly from the web—no external media players required.
+## Features
 
-🔗 **Live Application:** [netplayer-akshay.ai.studio](https://ai.studio)
+- **Adaptive HLS & Universal Stream Player**: Powered by `hls.js` with adaptive bitrate quality switching, multi-audio track selection, subtitle/caption support, Picture-in-Picture, aspect ratio modes (`Fit`, `Fill`, `16:9`, `4:3`), theater mode, and fullscreen playback.
+- **Direct URL Mode**: Paste any `https://` HLS (`.m3u8`), YouTube (`watch`, `youtu.be`, `shorts`, `live`, `embed`), direct video (`.mp4`, `.webm`), or audio/radio (`.mp3`, `.aac`, `.flac`, `.ogg`, `.wav`, `.opus`) link with persistent recent link history.
+- **Double-Tap Seek & Keyboard Controls**: Double-click/tap the left or right video zones to skip `-10s` / `+10s`, or use keyboard shortcuts (`Space`/`K` play/pause, `←`/`→` seek, `↑`/`↓` channel zap, `M` mute, `T` theater mode, `F` fullscreen).
+- **M3U / M3U8 Playlist Manager**:
+  - Import playlists from a remote URL (via the built-in SSRF-guarded server proxy), local `.m3u`/`.m3u8` file upload, raw pasted M3U text, or manual single-channel entry.
+  - One-click **India Free IPTV (`iptv-org`)** preset inside the Import M3U modal.
+  - Switch between multiple saved playlists, search/filter by category or favorites, and export any lineup back to standard `.m3u` format.
+- **Interactive EPG Program Guide**: 4-hour broadcast timeline with current-time playhead, live elapsed progress bar, Up Next previews, and click-to-tune channel rows.
+- **Broadcast Studio CSS System**: Layered dark broadcast and daylight studio themes, frosted glass panels, tabular monospace telemetry, sleep timer, and responsive desktop/mobile layouts.
 
----
+## Tech Stack
 
-## 📋 Table of Contents
-- [Overview](#-overview)
-- [Key Features](#-key-features)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running Locally](#running-locally)
-- [Usage Guide](#-usage-guide)
-- [Project Structure](#-project-structure)
-- [Troubleshooting](#-troubleshooting)
-- [Roadmap](#-roadmap)
-- [Contributing](#-contributing)
-- [Disclaimer](#-disclaimer)
-- [License](#-license)
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS v4, `hls.js`, Lucide icons
+- **Backend**: Express (`server.ts`) providing `/api/fetch-playlist` with URL scheme checks, DNS-level private IP blocking, redirect validation, and size/timeout limits
 
----
-
-## 🔍 Overview
-
-Managing and watching IPTV streams on the web often requires clunky desktop software or browser extensions. **NetPlayer IPTV** solves this by providing a unified, console-style web interface where users can load `.m3u` / `.m3u8` playlists, browse organized channel directories, and stream live broadcasts with adaptive bitrate playback.
-
----
-
-## ✨ Key Features
-
-- **📡 Live Broadcast Console:** Clean, theater-inspired dashboard built for distraction-free viewing and rapid channel switching.
-- **📂 M3U / M3U8 Playlist Parsing:** Import playlists via direct URL or local file upload with automatic channel metadata extraction (logos, groups, and stream links).
-- **⚡ Adaptive HLS Streaming:** Smooth, low-latency playback powered by modern HTML5 video and HLS streaming engines.
-- **🔎 Search & Category Filtering:** Instantly filter hundreds of live channels by name, category, country, or group tag.
-- **⭐ Favorites & Recent Channels:** Bookmark frequently watched channels for one-click access.
-- **📱 Fully Responsive UI:** Optimized layout that adapts smoothly across desktop monitors, tablets, and mobile browsers.
-- **🎛️ Custom Player Controls:** Built-in controls for volume, mute, theater mode, fullscreen, and stream status diagnostics.
-
----
-
-## 🛠️ Tech Stack
-
-*(Update this section to reflect your exact dependencies)*
-
-- **Frontend Framework:** React / TypeScript / Next.js *(or Vanilla JS / HTML5 / CSS3)*
-- **Styling:** Tailwind CSS
-- **Media Engine:** HLS.js / HTML5 `<video>` API
-- **Icons:** Lucide Icons / Heroicons
-- **Deployment:** Google AI Studio Web Hosting
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run a local copy of **NetPlayer IPTV** on your machine.
+## Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org) (v18.0 or higher recommended)
-- `npm` or `yarn` package manager
 
-### Installation
+- Node.js 20+
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/akshaynaidu-dev/netplayer-iptv.git
-   ```
+### Local Development
 
-2. **Navigate into the project directory:**
-   ```bash
-   cd netplayer-iptv
-   ```
-
-3. **Install dependencies:**
-   ```bash
-   npm install
-   ```
-
-### Running Locally
-
-Start the local development server:
 ```bash
+npm install
 npm run dev
 ```
-Open your browser and visit `http://localhost:3000` (or the port shown in your terminal).
 
-To create a production build:
+Open `http://localhost:3000` in your browser.
+
+### Production Build
+
 ```bash
 npm run build
+NODE_ENV=production npm start
 ```
 
----
+### Type Check & Unit Tests
 
-## 📖 Usage Guide
-
-1. **Open the Console:** Launch the app locally or visit [netplayer-akshay.ai.studio](https://ai.studio).
-2. **Load a Stream or Playlist:**
-   - Paste a valid `.m3u` or `.m3u8` playlist URL into the input bar, **or**
-   - Upload a local `.m3u` file from your device, **or**
-   - Enter a single direct `.m3u8` live stream link.
-3. **Select a Channel:** Browse the channel list or use the search bar to select a broadcast.
-4. **Control Playback:** Use the on-screen console controls to adjust volume, toggle fullscreen, or switch channels seamlessly.
-
----
-
-## 📁 Project Structure
-
-```text
-netplayer-iptv/
-├── public/              # Static assets, favicons, and icons
-├── src/
-│   ├── components/      # Reusable UI components (Player, Sidebar, ChannelCard)
-│   ├── hooks/           # Custom hooks for HLS playback and playlist parsing
-│   ├── utils/           # M3U parser and stream validation helpers
-│   ├── App.tsx          # Main application layout and state management
-│   └── main.tsx         # Application entry point
-├── index.html           # Root HTML template
-├── package.json         # Project dependencies and scripts
-└── README.md            # Project documentation
+```bash
+npm run lint
+npx tsx --test src/utils/m3uParser.test.ts src/utils/mediaDetector.test.ts src/utils/urlGuard.test.ts
 ```
 
----
+## Disclaimer
 
-## 🔧 Troubleshooting
+NetPlayer IPTV is a media player and playlist client. It does not host or redistribute broadcast content. Built-in demo channels use publicly available open test streams, and external community playlists (such as `iptv-org`) are fetched directly on user request.
 
-| Issue | Possible Cause | Solution |
-| :--- | :--- | :--- |
-| **Stream fails to load** | CORS restrictions on the stream host | Ensure the stream server allows cross-origin requests or test with a CORS-enabled `.m3u8` URL. |
-| **Mixed Content Error** | Loading an `http://` stream on an `https://` site | Use `https://` stream links when accessing the hosted version. |
-| **Buffering / Stuttering** | Network bandwidth or server load | Check your internet connection or try a lower-bitrate stream variant. |
+## License
 
----
-
-## 🗺️ Roadmap
-
-- [ ] Electronic Program Guide (EPG / XMLTV) integration
-- [ ] Picture-in-Picture (PiP) multi-stream mode
-- [ ] Local storage persistence for custom playlists and favorites
-- [ ] Keyboard shortcuts for channel surfing (`Up`/`Down` arrows, `M` to mute, `F` for fullscreen)
-- [ ] Dark / High-Contrast console themes
-
----
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-1. Fork the project.
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`).
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
-4. Push to the branch (`git push origin feature/AmazingFeature`).
-5. Open a Pull Request.
-
----
-
-## ⚠️ Disclaimer
-
-**NetPlayer IPTV** is strictly a client-side media player and stream console interface. This repository and its hosted demo **do not host, provide, store, or distribute** any video streams, television channels, or copyrighted media content. Users are solely responsible for ensuring they have the legal right to access and stream any playlists or URLs loaded into the player.
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See `LICENSE` for more information.
+MIT

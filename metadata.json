@@ -1,0 +1,8 @@
+{
+  "name": "NetPlayer IPTV",
+  "description": "Upgraded NetPlayer IPTV broadcast console with M3U playlist management, interactive EPG guide, adaptive HLS playback, multi-audio track switching, and direct URL streaming.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
